@@ -69,6 +69,7 @@ a:hover { color: var(--navy); }
 .quad { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .quad + .quad { border-left: 1px solid var(--line); }
 .board .row-2 { border-top: 1px solid var(--line); }
+.quad.wide { grid-column: span 2; }
 .quad h2 { margin: 0; font-size: 20px; font-weight: 700; }
 .quad h2 .en { font-weight: 400; font-size: 14px; margin-left: 8px; }
 .quad .date { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
@@ -90,6 +91,7 @@ a:hover { color: var(--navy); }
   .board .axis.col, .board .corner { display: none; }
   .board .axis.row { writing-mode: horizontal-tb; justify-content: flex-start; padding-left: 24px; letter-spacing: 0.05em; border-right: 0; border-bottom: 1px solid var(--line); }
   .quad + .quad { border-left: 0; border-top: 1px solid var(--line); }
+  .quad.wide { grid-column: auto; }
 }
 
 .section-title { font-size: 22px; font-weight: 700; margin: 0 0 4px; }

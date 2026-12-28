@@ -5,8 +5,9 @@
     'vn-huashang': { zh: '越南華商', en: 'Vietnam, Chinese-owned manufacturers', country: '越南', countryEn: 'Vietnam', kind: '華商', kindEn: 'Chinese-owned' },
     'th-local': { zh: '泰國在地', en: 'Thailand, local manufacturers', country: '泰國', countryEn: 'Thailand', kind: '在地', kindEn: 'Local' },
     'th-huashang': { zh: '泰國華商', en: 'Thailand, Chinese-owned manufacturers', country: '泰國', countryEn: 'Thailand', kind: '華商', kindEn: 'Chinese-owned' },
+    'cn-huashang': { zh: '中國華商（出海）', en: 'Chinese manufacturers going overseas', country: '中國', countryEn: 'China', kind: '出海', kindEn: 'Going overseas' },
   };
-  const ORDER = ['vn-local', 'vn-huashang', 'th-local', 'th-huashang'];
+  const ORDER = ['vn-local', 'vn-huashang', 'th-local', 'th-huashang', 'cn-huashang'];
   const TABS = [
     { id: 'new', zh: '今日新訊', en: "What's new" },
     { id: 'heat', zh: '主題熱力圖', en: 'Topic heatmap' },
@@ -108,14 +109,15 @@
     $('#main').innerHTML = `<div class="wrap">
       <section class="hero">
         <h1>越南與泰國製造業，每天早上的市場訊號</h1>
-        <p>每天收集新聞、招聘與社群資訊，由 AI 按部門整理出製造業的新痛點與重複出現的需求。四個視角：越南與泰國，各分在地企業與華商（台、陸、港、新、馬資）。</p>
+        <p>每天收集新聞、招聘與社群資訊，由 AI 按部門整理出製造業的新痛點與重複出現的需求。五個視角：越南與泰國，各分在地企業與華商（台、陸、港、新、馬資），再加上中國製造業出海。</p>
       </section>
-      <div class="board" role="group" aria-label="四個視角">
+      <div class="board" role="group" aria-label="五個視角">
         <div class="corner"></div>
         <div class="axis col">在地企業 <span class="en">Local</span></div>
         <div class="axis col">華商 <span class="en">Chinese-owned</span></div>
         <div class="axis row">越南</div>${quadrant('vn-local', day)}${quadrant('vn-huashang', day)}
         <div class="axis row row-2">泰國</div>${quadrant('th-local', day, 'row-2')}${quadrant('th-huashang', day, 'row-2')}
+        <div class="axis row row-2">中國</div>${quadrant('cn-huashang', day, 'row-2 wide')}
       </div>
       <section class="archive">
         <h2 class="section-title">歷史紀錄</h2>
@@ -328,7 +330,7 @@
     $('#main').innerHTML = `<div class="wrap">
       <div class="dayhead">
         <h1>${meta.zh}　${esc(zhDate(date))}<span class="en">${meta.en}</span></h1>
-        <nav class="switch" aria-label="切換視角"><span class="lab">越南</span>${sw('vn-local')}${sw('vn-huashang')}<span class="lab">泰國</span>${sw('th-local')}${sw('th-huashang')}</nav>
+        <nav class="switch" aria-label="切換視角"><span class="lab">越南</span>${sw('vn-local')}${sw('vn-huashang')}<span class="lab">泰國</span>${sw('th-local')}${sw('th-huashang')}<span class="lab">中國</span>${sw('cn-huashang')}</nav>
         <nav class="datenav" aria-label="切換日期">${prev ? `<a href="${dayUrl(prev, slug, location.hash.slice(1))}">前一天</a>` : '<span>前一天</span>'}
           <label class="visually-hidden" for="pick" hidden>日期</label><select id="pick" aria-label="選擇日期">${options}</select>
           ${next ? `<a href="${dayUrl(next, slug, location.hash.slice(1))}">後一天</a>` : '<span>後一天</span>'}</nav>
